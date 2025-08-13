@@ -1,0 +1,684 @@
+*{
+    padding: 0;
+    margin: 0;
+    font-family: Source Sans Pro, Helvetica, sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+}
+
+html, body{
+    width: 100%;
+    height: 100%;
+}
+
+body{
+    background-image:url(assets/images/bg.jpg) ;
+    background-attachment: fixed;
+    background-repeat: repeat;
+    background-size: cover;
+}
+ul{
+    display: flex;
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+}
+
+h1, h2, h3{
+    font-family: Raleway, Helvetica, sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.95px;
+    line-height: 1.5;
+}
+
+div.wrapper{
+    width: 100%;
+    height: 100%;
+}
+
+/* Declaring font families */
+@font-face {
+    font-family: Source Sans Pro;
+    src: url(assets/fonts/SourceSans3-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: Raleway;
+    src: url(assets/fonts/Raleway-VariableFont_wght.ttf);
+}
+
+/* Animations */
+@keyframes zoom-in {
+  from {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes header_reveal {
+    from{
+        top: -69px;
+        opacity: 0;
+    }
+    to{
+        top: 1;
+        opacity: 1;
+    }
+}
+
+/* Header styling */
+header.reveal{
+    display: flex;
+    position: absolute;
+    width: 100%;
+    background-color: transparent;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+header.reveal a{
+    font-size: 17.3333px;
+    color: rgb(255, 255, 255);
+    gap: 8px;
+}
+
+header.reveal a .fa-angle-down{
+    font-size: 13px;
+    line-height: 1.5;
+    
+}
+
+header.reveal a:hover,
+header.reveal nav ul li a:hover .fa-angle-down,
+footer .icons li a:hover{
+    color: #3dc5ad ;
+    transition: color 0.5s ease-in-out;
+    
+}
+
+header.alt a {
+    color: #3f3f3f;
+}
+
+header.alt{
+    display: flex;
+    position: fixed;
+    background-color: white;
+    box-shadow: 0 0 0.5rem 0 rgba(0, 0, 0, 0.125);
+    top: 0;
+    left: 0;
+    width: 100%;
+    justify-content: space-between;
+    height: 57px;
+    animation: header_reveal 0.5s ease;
+}
+
+header.alt a{
+    color: #3f3f3f;
+}
+
+header.reveal div.logo{
+    padding: 31px 34.5px;
+}
+
+header.reveal nav{
+    padding: 32px 26px 34.5px 0;
+}
+
+header.alt nav{
+    padding: 14px 13px 6px 16px;
+}
+
+header.alt div.logo{
+    padding: 13.5px 0 16px 17.3px;
+}
+
+/* Navbar styling */
+nav ul li{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 21.6667px;
+}
+
+header.alt nav ul li{
+    margin: 0 15px;
+}
+
+nav ul li a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 300;   
+}
+
+header.alt nav ul li a .fa-angle-down{
+    font-size: 14px;
+    color: #bfbfbf;
+}
+
+nav ul .current{
+    position: relative;
+}
+
+nav ul .current .overlay{
+    display: block;
+    position: absolute;
+    width: calc(100% + 8.66667px);
+    height: 4.5px;
+    background-color: #3dc5ad;
+    border-radius: 4px;
+    top:33px;
+}
+
+header.alt nav ul .current .overlay{
+    height: 5px;
+    top: 38px;
+}
+
+/* dropdown menus */
+nav ul .dropdown_btn,
+nav ul .dropdown_btn2{
+    position: relative;
+}
+
+nav ul li.dropdown_btn:hover .dropdown,
+nav ul li.dropdown_btn2:hover .dropdown2{
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+nav ul li .dropdown,
+nav ul li .dropdown2{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 50px;
+    left: -85px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    width: 173.3333px;
+    padding: 10px 0;
+    box-shadow: 0 1.3px 13px 0 rgba(0, 0, 0, 0.125);
+    opacity: 0;
+    visibility: hidden;
+}
+
+nav ul li .dropdown2{
+    top:-10px;
+    left: -170px;
+}
+
+nav ul li .dropdown .fa-caret-up{  
+    position: absolute;
+    font-size: 40px;
+    color: white;
+    top:-20px;
+    left: 120px;
+
+}
+
+nav ul li .dropdown li:first-of-type,
+nav ul li .dropdown2 li:first-of-type{ 
+    border-top : none;
+}
+
+nav ul li .dropdown li{ 
+    justify-content: flex-start;
+    margin: 0;
+    min-width: 173.3333px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+nav ul li .dropdown li a{
+    color: #000000 ;
+    padding: 8.66667px 17.3333px;
+}
+
+nav ul li .dropdown li a:hover{
+    color: #3dc5ad ;
+    padding: 8.66667px 17.3333px;
+}
+
+div.logo a strong{
+    font-family: Raleway, Helvetica, sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.433333px;
+}
+
+
+/* Banner section */
+section.banner{
+    display: flex;
+    background-image: url(assets/images/banner.jpg);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* On load overlay */
+.main_overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #3f3f3f; 
+    z-index: 0; 
+    opacity: 1; 
+    
+    transition: opacity 2s ease-in-out;
+    transition-delay: 0.5s;
+}
+
+.main_overlay.active{
+    opacity: 1;
+}
+
+.main_overlay.transparent{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.banner .content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #3dc5ad;
+    width: 100%;
+    color: #ffffff;
+    overflow: hidden;
+    padding: 45px 40px 47px;
+    margin-top: 34.6667px;
+    z-index: 10;
+    height: 93px;
+    animation: zoom-in 0.5s ease-in-out;
+}
+
+.banner .content h1{
+    font-size: 39px;
+    margin-bottom: 2px;
+}
+
+.banner .content p{
+    font-size: 21.6667px;
+}
+
+.banner a{
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    font-size: 10px;
+    bottom: 0;
+    text-align: center;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB6b29tQW5kUGFuPSdkaXNhYmxlJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwczovL3d3dy53My5vcmcvMTk5OS94bGluaycgeD0nMHB4JyB5PScwcHgnIHdpZHRoPSc0MHB4JyBoZWlnaHQ9JzIwcHgnIHZpZXdCb3g9JzAgMCA0MHB4IDIwcHgnPjxzdHlsZSB0eXBlPSd0ZXh0L2Nzcyc+bGluZSB7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjc1cHg7IH08L3N0eWxlPjxsaW5lIHgxPScwJyB5MT0nMCcgeDI9JzIwJyB5Mj0nMjAnIC8+PGxpbmUgeDE9JzIwJyB5MT0nMjAnIHgyPSc0MCcgeTI9JzAnIC8+PC9zdmc+");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 52px 26px;
+    z-index: 1;
+}
+
+.banner .overlay2{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.625), rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.625));
+}
+
+/* Sections with half pictures and contents */
+/* First Set */
+section.main{
+    padding: 138.667px 0 104px;
+    align-items: center;
+    color: #3f3f3f;
+}
+
+.main header{
+    width: 100%;
+    text-align: center;
+    max-width: 606.667px;
+    margin: 0 auto 52px auto;
+}
+
+.main header .bar{
+    display: inline-block;
+    width: 112.667px;
+    height: 4px;
+    margin: 0 0 26px 0;
+    border-radius: 4px;
+    background-color: #3dc5ad;
+}
+
+.main header h2{
+    font-size: 39px;
+    line-height: 1.3;
+    margin-bottom: 17.3333px;
+}
+
+.main p{
+    font-size: 17.3333px;
+    margin-bottom: 34.6667px;
+}
+
+div.inner{
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 1005.33px;
+}
+
+.inner .style2{
+    display: flex;
+    border-radius: 4px;
+    margin-bottom: 60.6667px;
+    max-height: 485.325px;
+    min-width: 100%;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    -webkit-align-items:center;
+    background-color: #ffffff;
+}
+
+.inner .style2 .content{
+    width: 54%;
+    padding: 86.6667px 69.3333px;
+}
+
+.inner .style2 .image_container{
+    position: relative;
+    width: 46.7%;
+    border-radius: 4px;
+}
+
+.inner .style2 .image_container img{
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.inner .style2 .content header{
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.alt2 .inner .style2 .content p{
+    white-space: pre;
+}
+
+.inner .style2 .content header span{
+    display: block;
+    color: #3dc5ad;
+    font-size: 17.3333px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.inner .style2 .content header h3{
+    font-size: 26px;
+    margin-bottom: 17.3333px ;
+    letter-spacing: 1.3px;
+}
+
+.inner .style2 .content a:hover,
+section.main .narrow button:hover{
+    background-color: #51cbb5;
+}
+
+
+/* Second set */
+.inner .alt{
+    background-color: transparent;
+}
+
+.inner .alt .image_container{
+    overflow: hidden;
+}
+
+section.alt2{
+    background-color: #292f33;
+    color: #ffffff;
+}
+
+section.alt2 .inner .style2 .content{
+    background-color: #292f33;
+}
+
+section.alt2 .inner .style2 .post{
+    padding-left: 0 ;
+}
+
+section.alt2 .inner .style2 .post2{
+    padding-right: 0 ;
+}
+
+section.alt2 .inner .style2 .image_container{
+   width: 412.188px;
+}
+
+
+/* Buttons */
+.inner .style2 .content a,
+section.main .narrow button{
+    display: flex;
+    color: #ffffff;
+    font-family: Raleway, Helvetica, sans-serif;
+    background-color: #3dc5ad;
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 52px;
+    align-items: center;
+    justify-content: center;
+    width: 41%;
+    font-size: 13px;
+    border-radius: 4px;
+    gap: 8.667px;
+    letter-spacing: 0.4px;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+
+/* Profile Section */
+section.alt{
+    background-color: #ffffff;
+}
+
+section.alt .inner ul{
+    align-items: center;
+    justify-content: center
+}
+
+section.alt .inner ul li{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: 69.3333px;
+    padding: 0;
+}
+
+section.alt .inner .profiles li:first-child{
+    margin-left: 0;
+}
+ 
+section.alt .inner ul li span{
+    border-radius: 100%;
+    margin-bottom: 17px;
+}
+
+section.alt .inner ul li img{
+    border-radius: 100%;
+    width: 138.667px;
+}
+
+section.alt .inner ul li h3{
+    font-size: 13.8667px;
+    margin-bottom: 4.33333px;
+    letter-spacing: 0.693333px;
+}
+
+section.alt .inner ul li p{
+    font-size: 13.8667px;
+}
+
+
+
+/* Form section */
+section.main .narrow{
+    max-width: 832px;
+    align-items: center;
+}
+
+section.main .narrow .fields {
+    margin-bottom:30px ;
+}
+
+section.main .narrow .fields .inputs{
+    display: flex;
+    width: 100%;
+}
+
+section.main .narrow .fields .inputs input{
+    margin-right: 26px;
+    width: calc(50%);
+    height: 100%;
+}
+
+section.main .narrow .fields .inputs input::placeholder,
+section.main .narrow .fields .textarea textarea::placeholder{
+    color: #3f3f3f;
+    opacity: 0.5;
+}
+
+section.main .narrow .fields .inputs input[type = "email"]{
+    margin-right: 0;
+}
+section.main .narrow .fields .textarea {
+    width: calc(100% - 35px);
+    padding: 26px 26px 0 0;
+
+}
+section.main .narrow .fields .textarea textarea{
+    margin:0;
+    width: 100%;
+
+}
+
+section.main .narrow input,
+section.main .narrow textarea{
+    border-radius: 4px;
+    border: 1px solid rgba(143, 143, 143, 0.25);
+    padding: 13px 17.3333px;
+    font-size: 17.3333px;
+    outline: none;
+}
+
+section.main .narrow input:focus-visible,
+section.main .narrow textarea:focus-visible{
+    border:2px solid #3dc5ad !important;
+}
+
+
+section.main .narrow .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+section.main .narrow button{
+    border: none;
+    width: 206px;
+}
+
+
+/* footer section */
+footer{
+    padding: 60.6667px 0 26px;
+    text-align: center;
+    color: #bfbfbf;
+    background-color: #ffffff;
+}
+
+footer .icons{
+    justify-content: center;
+    margin: 2px 0 18px 21px;
+}
+
+footer .icons li {
+    padding-right: 21.6667px;
+}
+
+footer .icons li a{
+    color: #bfbfbf;
+    transition: color 0.2s ease-in-out;
+    height: auto;
+}
+
+footer .icons li i{
+    font-size: 21.5px;
+}
+
+footer .copyright{
+    margin: 3px 0 34.6667px;
+    font-size: 17.3333px;
+
+}
+
+/* Styling for the generic page */
+
+.main .inner2{
+    position: relative;
+    padding: 87px 70px 52px;
+    background-color: #ffffff;
+    border-radius: 4px ;
+    overflow: hidden;
+    width: 867px;
+}
+
+.main .inner2 .main_image_container{
+    position: relative;
+    top: -87px;
+    left: -70px;
+    width: calc(100% + 140px);
+    height: 433px;
+
+}
+.main .inner2 .main_image_container img{
+    position: relative;
+    width: calc(100%);
+    height: 100%;
+
+}
+
+.main .inner2 h3{
+    font-size: 26px;
+    margin-bottom: 17.333px;
+}
+
+.main .inner2 hr{
+    margin: 52px 0;
+}
+
+.main .inner2 hr{
+    margin: 52px 0;
+}
